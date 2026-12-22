@@ -249,6 +249,11 @@
     frame,
     slowFrames = 0;
   let idle = true;
+  let scrollTurn = 0;
+  document.addEventListener('sculptureturn', ({ detail }) => {
+    scrollTurn = idle ? detail : 0;
+    if (idle) requestDraw();
+  });
   const details = document.querySelector('dialog');
   const canDraw = () => active && inView && !document.hidden && !details.open;
   const canPlay = () => idle && !drag && !root.dataset.paused && !baseX && !baseY;
@@ -268,6 +273,7 @@
       if (slowFrames >= 5) {
         // Software renderers can still rotate on demand. Let CSS handle resting motion.
         idle = false;
+        scrollTurn = 0;
         stage.classList.add('low-power');
       }
     }
@@ -276,9 +282,9 @@
     x = moving ? x + (targetX - x) * scale : targetX;
     y = moving ? y + (targetY - y) * scale : targetY;
     if (canPlay()) elapsed += Math.min(delta, 70) / 1000;
-    const pitch = x + 0.135 * sin(elapsed * 0.81);
-    const yaw = y + 0.215 * sin(elapsed * 0.58);
-    const roll = 0.095 * sin(elapsed * 0.68);
+    const pitch = x + scrollTurn * 0.48 + 0.135 * sin(elapsed * 0.81);
+    const yaw = y - scrollTurn * 1.25 + 0.215 * sin(elapsed * 0.58);
+    const roll = scrollTurn * 0.68 + 0.095 * sin(elapsed * 0.68);
     const sweep = (0.025 + elapsed * 0.085) % 1;
     const zoom = 1 - 0.13 * Math.min(1, hypot(x, y));
     art.render(pitch, yaw, zoom, roll, sweep);

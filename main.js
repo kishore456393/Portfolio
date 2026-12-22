@@ -76,28 +76,6 @@
     })
   );
 
-  const dialog = $('#details');
-  $$('.project').forEach((project) => {
-    const button = $('button', project);
-    button.addEventListener('click', () => {
-      $('.detail-cover', dialog).replaceChildren($('.cover', project).cloneNode(true));
-      $('#project-name').textContent = button.textContent.trim();
-      $('.category', dialog).textContent = $('.category', project).textContent;
-      $('.detail-description', dialog).replaceChildren($('template', project).content.cloneNode(true));
-      dialog.showModal();
-      dialog.scrollTop = 0;
-    });
-  });
-  $('.dismiss', dialog).addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (e) => {
-    const rect = dialog.getBoundingClientRect();
-    if (
-      e.target === dialog &&
-      (e.clientX < rect.left || e.clientY < rect.top || e.clientX > rect.right || e.clientY > rect.bottom)
-    )
-      dialog.close();
-  });
-
   const address = $('.email a').textContent.trim();
   const status = $('.email [role=status]');
   let timeout;
@@ -157,7 +135,7 @@
       },
       { rootMargin: '0px 0px 24px' }
     );
-    $$('.split,.project,.contact-layout').forEach((el) => {
+    $$('#about .split,#achievements,#certifications,.project,.contact-layout').forEach((el) => {
       if (el.getBoundingClientRect().top > innerHeight) observer.observe(el);
     });
   }

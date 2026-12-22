@@ -48,7 +48,7 @@
     if (!choice) applyTheme(system.matches ? 'dark' : 'light');
   });
 
-  themeButton.addEventListener('click', () => {
+  function switchTheme() {
     choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
     save('ks-theme', choice);
     const theme = choice;
@@ -63,6 +63,67 @@
     root.style.setProperty('--switch-origin', x + 'px ' + y + 'px');
     root.style.setProperty('--switch-radius', Math.ceil(r) + 'px');
     document.startViewTransition(() => applyTheme(theme));
+  }
+  // A tap, a pull, and Enter all use the same theme change.
+  const cord = themeButton.querySelector('.string');
+  const weight = themeButton.querySelector('.tassel');
+  const lamp = themeButton.querySelector('.lamp');
+  const bob = { x: 0, y: 0 };
+  const clamp = (v, a, b) => Math.max(a, Math.min(v, b));
+  let grab,
+    skipClick = false;
+  function drawCord() {
+    const x = 66 + bob.x,
+      y = 99 + bob.y;
+    cord.setAttribute('d', 'M66 58Q' + (66 + bob.x * 0.28) + ' ' + (y + 58) / 2 + ' ' + x + ' ' + y);
+    weight.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + -bob.x * 0.58 + ')');
+  }
+  function spring(tap = false) {
+    if (!window.gsap || reduced.matches || root.dataset.paused) {
+      Object.assign(bob, { x: 0, y: 0 });
+      drawCord();
+      return;
+    }
+    gsap.killTweensOf(bob);
+    if (tap) {
+      bob.y = 16;
+      bob.x = 2;
+      drawCord();
+    }
+    gsap.to(bob, { x: 0, y: 0, duration: 0.85, ease: 'elastic.out(1,.34)', onUpdate: drawCord });
+  }
+  themeButton.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    skipClick = false;
+    window.gsap?.killTweensOf(bob);
+    grab = { id: e.pointerId, x: e.clientX, y: e.clientY, ratio: 92 / lamp.getBoundingClientRect().width };
+    themeButton.setPointerCapture(e.pointerId);
+  });
+  themeButton.addEventListener('pointermove', (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const dy = (e.clientY - grab.y) * grab.ratio;
+    bob.x = clamp((e.clientX - grab.x) * grab.ratio, -25, 25);
+    bob.y = dy < 0 ? Math.max(-10, dy * 0.4) : 70 * (1 - Math.exp(-dy / 70));
+    drawCord();
+  });
+  function release(e) {
+    if (!grab || e.pointerId !== grab.id) return;
+    const pulled = e.clientY - grab.y >= 10;
+    skipClick = pulled || Math.hypot(e.clientY - grab.y, e.clientX - grab.x) > 10;
+    grab = null;
+    spring();
+    if (pulled && e.type === 'pointerup') switchTheme();
+  }
+  themeButton.addEventListener('pointerup', release);
+  themeButton.addEventListener('pointercancel', release);
+  themeButton.addEventListener('lostpointercapture', release);
+  themeButton.addEventListener('click', (e) => {
+    if (skipClick && e.detail > 0) {
+      skipClick = false;
+      return;
+    }
+    spring(true);
+    switchTheme();
   });
 
   let timer;
