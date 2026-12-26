@@ -112,7 +112,7 @@
   setScroll(sculpture.progress);
 
   // Position a single line through the internship and degree milestones.
-  const section = $('#experience');
+  const section = $('.journey');
   const milestones = $$('.timeline > div');
   const spine = document.createElement('div');
   spine.className = 'spine';
@@ -154,45 +154,7 @@
   }).observe(section);
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 
-  const pointer = $('.project-cursor');
-  let active;
-  gsap.set(pointer, { xPercent: -50, yPercent: -50 });
-  const ax = gsap.quickTo(pointer, 'x', { duration: 0.16, ease: 'power3.out' });
-  const ay = gsap.quickTo(pointer, 'y', { duration: 0.16, ease: 'power3.out' });
-  function hidePointer() {
-    if (!active) return;
-    active.classList.remove('cursor-active');
-    active = null;
-    gsap.to(pointer, { autoAlpha: 0, scale: 0.45, duration: 0.18, overwrite: 'auto' });
-  }
-  $$('.project').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      if (!fine.matches || !motion() || e.pointerType !== 'mouse' || el.parentElement.dataset.view !== 'grid')
-        return;
-      if (active !== el) {
-        hidePointer();
-        active = el;
-        active.classList.add('cursor-active');
-        gsap.set(pointer, { x: e.clientX, y: e.clientY });
-        gsap.fromTo(
-          pointer,
-          { scale: 0.48 },
-          { scale: 1, autoAlpha: 1, duration: 0.25, ease: 'back.out(1.6)', overwrite: 'auto' }
-        );
-        ax(e.clientX, e.clientX);
-        ay(e.clientY, e.clientY);
-        return;
-      }
-      ax(e.clientX);
-      ay(e.clientY);
-    });
-    el.addEventListener('pointerleave', hidePointer);
-    el.addEventListener('click', hidePointer);
-  });
-  document.addEventListener('scroll', hidePointer, { passive: true });
-  window.addEventListener('blur', hidePointer);
-
-  $$('.actions .btn,.send .btn,.connect a').forEach((el) => {
+  $$('.actions .btn,.send .btn,.connect a,footer a,nav a').forEach((el) => {
     const dx = gsap.quickTo(el, 'x', { duration: 0.28, ease: 'power3.out' });
     const dy = gsap.quickTo(el, 'y', { duration: 0.28, ease: 'power3.out' });
     function reset() {
@@ -211,7 +173,6 @@
   function update() {
     if (!motion()) {
       intro?.progress(1);
-      hidePointer();
     }
     setScroll(sculpture.progress);
     progress();

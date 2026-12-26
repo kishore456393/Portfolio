@@ -135,7 +135,7 @@
       },
       { rootMargin: '0px 0px 24px' }
     );
-    $$('#about .split,#achievements,#certifications,.project,.contact-layout').forEach((el) => {
+    $$('.profile .story,.awards .recognition,.gallery-head,.project,.contact-layout').forEach((el) => {
       if (el.getBoundingClientRect().top > innerHeight) observer.observe(el);
     });
   }
