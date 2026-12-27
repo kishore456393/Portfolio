@@ -7,10 +7,12 @@
       // Apply a saved preference before the first paint, even on slow connections.
       (() => {
         const root = document.documentElement;
+        root.dataset.palette = 'mono';
         const system = matchMedia('(prefers-color-scheme: dark)');
         let theme;
         try {
           theme = localStorage.getItem('ks-theme');
+          if (localStorage.getItem('ks-palette') === 'original') root.dataset.palette = 'original';
           if (localStorage.getItem('ks-motion') === 'paused') root.dataset.paused = 'true';
         } catch {
           /* Private browsing may disable storage. */
@@ -63,6 +65,8 @@
     <link rel="stylesheet" href="experience.css" />
     <link rel="stylesheet" href="demos.css" />
     <link rel="stylesheet" href="chapters.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="activity.js"></script>
     <script defer src="chapters.js"></script>
     <script defer src="assets/vendor/gsap.min.js"></script>
     <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
@@ -342,6 +346,25 @@
           <a href="#contact">Contact</a>
         </nav>
         <div class="fixture">
+          <button
+            class="palette"
+            type="button"
+            aria-label="Original colors"
+            aria-pressed="false"
+            title="Use original colors"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M12 22a10 10 0 1 1 0-20c5 0 10 3.4 10 8.2 0 4-2.9 5.4-5.6 5.4h-2.1c-2.1 0-2.4 1.4-1.3 2.9C14.3 20.2 13.6 22 12 22Z"
+              />
+              <g stroke="none" fill="currentColor">
+                <circle cx="6.6" cy="12" r="1.35" />
+                <circle cx="9" cy="7.7" r="1.35" />
+                <circle cx="14.1" cy="6.9" r="1.35" />
+                <circle cx="17.9" cy="10.3" r="1.35" />
+              </g>
+            </svg>
+          </button>
           <button type="button" class="theme-switch" aria-label="Switch to dark mode">
             <span class="lamp-hint" aria-hidden="true"
               >Pull to switch
@@ -774,11 +797,33 @@
             </div>
           </div>
         </div>
-        <div class="chapter" id="skills">
+        <div class="chapter" id="skills" data-display="groups">
           <div class="traces" aria-hidden="true"></div>
-          <h3 class="chapter-title">
-            <svg aria-hidden="true"><use href="#burst" /></svg>Technical skills
-          </h3>
+          <div class="skills-heading">
+            <h3 class="chapter-title">
+              <svg aria-hidden="true"><use href="#burst" /></svg>Technical skills
+            </h3>
+            <div class="skill-modes" role="group" aria-label="Skill layout">
+              <button
+                type="button"
+                data-display="groups"
+                aria-label="Group skills by category"
+                title="Group skills by category"
+                aria-pressed="true"
+              >
+                <svg aria-hidden="true"><use href="#list" /></svg>
+              </button>
+              <button
+                type="button"
+                data-display="tiles"
+                aria-label="Show skill grid and filters"
+                title="Show skill grid and filters"
+                aria-pressed="false"
+              >
+                <svg aria-hidden="true"><use href="#grid" /></svg>
+              </button>
+            </div>
+          </div>
           <div class="filters" role="group" aria-label="Filter technical skills" hidden></div>
           <dl class="skills">
             <div>
@@ -805,7 +850,7 @@
               </dd>
               <dd style="--hue: #4addd4">
                 <svg aria-hidden="true" class="brand"><use href="#mark-net" /></svg
-                ><span>computer networks</span>
+                ><span>Computer networks</span>
               </dd>
             </div>
             <div>
@@ -907,6 +952,64 @@
             </div>
           </dl>
         </div>
+        <section class="chapter" id="activity" aria-labelledby="activity-title">
+          <div class="activity-heading">
+            <h3 id="activity-title" class="chapter-title">
+              <svg aria-hidden="true"><use href="#burst" /></svg>GitHub activity
+            </h3>
+            <a
+              href="https://github.com/kishore456393"
+              rel="noopener"
+              target="_blank"
+              aria-label="Open Kishore’s GitHub profile"
+            >
+              <svg aria-hidden="true"><use href="#github" /></svg><span>kishore456393</span
+              ><svg aria-hidden="true"><use href="#up-right" /></svg
+            ></a>
+          </div>
+          <div class="activity-panel">
+            <dl class="coding-stats">
+              <div>
+                <dt>Contributions</dt>
+                <dd>154</dd>
+              </div>
+              <div>
+                <dt>Current streak</dt>
+                <dd>2 <span>days</span></dd>
+              </div>
+              <div>
+                <dt>Longest streak</dt>
+                <dd>4 <span>days</span></dd>
+              </div>
+              <div>
+                <dt>Best day</dt>
+                <dd>27</dd>
+              </div>
+            </dl>
+            <div class="history">
+              <div class="weeks">
+                <div class="weekdays" aria-hidden="true">
+                  <span>Mon</span><span>Wed</span><span>Fri</span>
+                </div>
+                <div class="scroll-days">
+                  <div
+                    class="calendar"
+                    role="group"
+                    aria-label="Daily GitHub contributions. Move by day with the up and down arrows or by week with left and right."
+                  ></div>
+                </div>
+                <div class="day-note" hidden></div>
+              </div>
+              <div class="calendar-info">
+                <p class="calendar-range">28 Dec 2025 – 27 Dec 2026</p>
+                <div class="calendar-key" aria-hidden="true">
+                  Less<i></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i
+                  ><i data-level="4"></i>More
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
       <section class="container section" id="experience" aria-labelledby="experience-title">
         <div class="journey chapter">

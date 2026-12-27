@@ -1,6 +1,6 @@
 # Kishore S — Portfolio
 
-A responsive static portfolio for GitHub Pages. All scripts, fonts and artwork are hosted locally. The site requires no package installation or build step.
+A responsive static portfolio for GitHub Pages. All scripts, fonts and artwork are hosted locally. The site requires no package installation or build step. The GitHub calendar includes a local snapshot and requests public data when it approaches the viewport.
 
 ## Local preview
 
@@ -15,10 +15,12 @@ The site is configured for <https://kishore456393.github.io/Portfolio/>. Place t
 - `index.html` contains the page copy, links, inline icons and project details. Edit each project's template to change the detail view. Update the project count and About metrics if you add entries.
 - `styles.css` controls typography, spacing, responsive layouts, motion and colour. `covers.css` draws the project artwork.
 - `main.js` handles the menu, current section, project views, contact form and email copy button. The form creates a draft in the visitor's email app. The visitor sends it from there. The page also offers a direct email address and a telephone link.
-- `appearance.js` controls the lamp, theme transition, Dindigul clock and pause button. Pull the cord, tap the lamp or focus it and press Enter or Space to switch themes. The site follows the system colour scheme until a visitor chooses their own. Theme and pause preferences are stored locally when the browser permits it.
+- `appearance.js` controls the lamp, theme transition, Dindigul clock and pause button. Pull the cord, tap the lamp or focus it and press Enter or Space to switch themes. The site follows the system colour scheme until a visitor chooses their own. The palette button switches independently between monochrome and the original orange palette. Theme and pause preferences are stored locally when the browser permits it.
 - `experience.js` and `experience.css` control the animated background, entrance, button movement, scroll rotation and experience timeline.
 - `chapters.css` and `chapters.js` draw the section backgrounds and interactive globe. They also control the desktop pointer, skill filters, project previews and scrollable credentials. The skill filters are generated from the group names in the HTML. The gallery supports touch, mouse drag, buttons and arrow keys. Only the AWS entry has a supplied verification link.
 - `demos.js` and `demos.css` control project expansion and the five interactive demos. Match each card's `data-project` value to its demo function. The demos use sample data and reset when closed. No payments are processed, camera access requested or student records saved.
+- `studio.css` styles the monochrome palette, compact skill cards and GitHub calendar. The buttons beside Technical skills switch between grouped cards and the original grid with filters. That choice is saved locally.
+- `activity.js` shows a year of GitHub contributions for `kishore456393`. An anonymous request to [GitHub Contributions API](https://github-contributions-api.jogruber.de/) checks for fresh data without cookies or a referrer. If the service is unavailable, stale or incomplete, the date range and data from the bundled snapshot stay visible. Current streak counts consecutive active days ending on the last date shown. Best day is the highest contribution count in that period.
 - `art.js` generates the WebGL trefoil. Drag or use the arrow keys to rotate it, then press Enter to reset. The page switches to a theme-specific render when WebGL 2 is unavailable. On slow graphics hardware, lightweight CSS motion takes over at rest. The automatic turn stops after a manual rotation until reset. Visitors who prefer reduced motion see a still render.
 - The motion control beneath the sculpture pauses automatic animations across the site. In the grid, each project cover animates while visible. Switch to list view for a compact static version.
 

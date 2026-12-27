@@ -315,7 +315,32 @@
     };
     filters.append(button);
   });
-  filters.hidden = false;
+  const section = $('#skills');
+  const modes = $$('.skill-modes button');
+  function setLayout(display) {
+    section.dataset.display = display;
+    filters.hidden = display === 'groups';
+    modes.forEach((button) =>
+      button.setAttribute('aria-pressed', String(button.dataset.display === display))
+    );
+    if (filters.hidden && groups.some((group) => group.hidden)) filters.firstElementChild.click();
+    window.ScrollTrigger?.refresh();
+  }
+  modes.forEach((button) =>
+    button.addEventListener('click', () => {
+      setLayout(button.dataset.display);
+      try {
+        localStorage.setItem('ks-skills', section.dataset.display);
+      } catch {
+        /* Session only. */
+      }
+    })
+  );
+  try {
+    if (localStorage.getItem('ks-skills') === 'tiles') setLayout('tiles');
+  } catch {
+    /* Use grouped skills. */
+  }
 
   // One native scroller for keyboard, touch, trackpad and mouse dragging.
   const gallery = $('#gallery'),

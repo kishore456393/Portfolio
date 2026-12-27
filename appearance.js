@@ -32,11 +32,24 @@
     root.dataset.theme = theme;
     const dark = theme === 'dark';
     label(themeButton, dark ? 'Switch to light mode' : 'Switch to dark mode');
-    meta.content = dark ? '#111214' : '#faf9f6';
+    meta.content =
+      root.dataset.palette === 'mono' ? (dark ? '#0b0b0b' : '#ffffff') : dark ? '#111214' : '#faf9f6';
     poster.src = dark ? 'assets/art/knot-night.webp' : 'assets/art/knot.webp';
     document.dispatchEvent(new Event('themechange'));
   }
-  applyTheme(root.dataset.theme);
+  const palette = document.querySelector('.palette');
+  function setPalette(value) {
+    root.dataset.palette = value;
+    palette.setAttribute('aria-pressed', String(value === 'original'));
+    palette.title = value === 'original' ? 'Use black and white' : 'Use original colors';
+    applyTheme(root.dataset.theme);
+  }
+  palette.addEventListener('click', () => {
+    const next = root.dataset.palette === 'original' ? 'mono' : 'original';
+    save('ks-palette', next);
+    setPalette(next);
+  });
+  setPalette(root.dataset.palette);
 
   let choice;
   try {
