@@ -25,7 +25,7 @@
   object-fit: cover;
 }
 .queue .scene > img {
-  filter: grayscale(1) contrast(0.91);
+  filter: contrast(0.96) saturate(1.35);
 }
 .queue .scene i {
   position: absolute;
@@ -193,8 +193,16 @@
   height: 78cqw;
 }
 .monitor img {
-  filter: saturate(0.45);
+  filter: saturate(1.25);
   object-position: 78% center;
+}
+.monitor .scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(130deg, #3993ed42, transparent 60%, #0e36544a);
+  mix-blend-mode: overlay;
 }
 .rec {
   position: absolute;

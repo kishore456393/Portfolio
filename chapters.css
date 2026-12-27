@@ -1070,48 +1070,31 @@ footer > a {
     0 0 8px var(--paper),
     0 0 14px var(--paper);
 }
-/* Caption is part of the artwork, never a second project link. */
-.cover .stack-peek {
+/* Project numbers stay on the artwork. Stack cards are always readable below it. */
+.project-number {
   display: none;
 }
-.projects[data-view='grid'] .stack-peek {
-  display: flex;
-  position: absolute;
-  z-index: 2;
-  bottom: 12px;
-  left: 12px;
-  right: 12px;
-  align-items: center;
-  gap: 10px;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 0.3s,
-    transform 0.4s var(--ease);
-}
-.stack-peek span {
-  background: #171719ec;
-  color: #fff;
-  border: 1px solid #ffffff26;
-  border-radius: 30px;
-  font-size: 12px;
-  line-height: 1.35;
-  padding: 7px 12px;
-}
-.stack-peek b {
-  background: var(--orange);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  flex: 0 0 35px;
-  height: 35px;
-  color: #181615;
-  font: 500 13px var(--mono);
-}
 @media (hover: hover) and (pointer: fine) {
-  .projects[data-view='grid'] .project:hover .stack-peek,
-  .projects[data-view='grid'] .project:focus-within .stack-peek {
+  .projects[data-view='grid'] .project-number {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #141414de;
+    color: white;
+    font: 500 13px var(--mono);
+    opacity: 0;
+    transform: translateY(8px);
+    z-index: 1;
+    transition:
+      opacity 0.25s,
+      transform 0.3s var(--ease);
+  }
+  .projects[data-view='grid'] .project:is(:hover, :focus-within) .project-number {
     opacity: 1;
     transform: none;
   }

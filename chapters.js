@@ -39,11 +39,14 @@
     }
     const parent = dialog.open ? dialog : document.body;
     if (pointer.parentNode !== parent) parent.append(pointer);
-    if (el !== over) {
+    // The project button spans the whole card. Keep the large badge over the image only.
+    const cover = el.closest('.projects[data-view=grid] .project')?.querySelector('.cover');
+    const onCover = !!cover && my < cover.getBoundingClientRect().bottom;
+    if (el !== over || onCover !== (pointer.dataset.mode === 'badge')) {
       over = el;
       let mode = '',
         label = '';
-      if (el.closest('.projects[data-view=grid] .project')) {
+      if (onCover) {
         mode = 'badge';
         label = 'View ↗';
       } else if (el.closest('.theme-switch')) label = 'Pull ↓';
@@ -98,18 +101,9 @@
     { passive: true }
   );
   $$('.project').forEach((el, i) => {
-    const stack = el
-      .querySelector('template')
-      .content.querySelector('.stack')
-      .textContent.split(' · ')
-      .slice(0, 3)
-      .join(' · ');
-    const tag = document.createElement('div');
-    tag.className = 'stack-peek';
-    tag.setAttribute('aria-hidden', 'true');
-    tag.innerHTML = '<b></b><span></span>';
-    tag.firstChild.textContent = String(i + 1).padStart(2, '0');
-    tag.lastChild.textContent = stack;
+    const tag = document.createElement('span');
+    tag.className = 'project-number';
+    tag.textContent = String(i + 1).padStart(2, '0');
     el.querySelector('.cover').append(tag);
     el.addEventListener('pointerleave', () => {
       el.style.removeProperty('--rx');

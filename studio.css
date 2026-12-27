@@ -69,10 +69,9 @@
   --orange: var(--ink);
   --tint: #f6f6f6;
   --graph: #333;
-  --warm: #5e5e5e;
   --sand: #0000000a;
-  --mesh: #4a4a4a;
-  --wire: #777;
+  --mesh: #cc602a;
+  --wire: #5c7193;
 }
 :root[data-palette='mono'][data-theme='dark'] {
   --paper: #0b0b0b;
@@ -90,10 +89,9 @@
   --tint: #121212;
   --tile: #1a1a1ae8;
   --graph: #ddd;
-  --warm: #b2b2b2;
   --sand: #ffffff09;
-  --mesh: #ccc;
-  --wire: #999;
+  --mesh: #ff8645;
+  --wire: #a4b9dc;
 }
 [data-palette='mono'] ::selection {
   background: #bdbdbd;
@@ -105,55 +103,31 @@
 [data-palette='mono'] .logo circle {
   fill: currentColor;
 }
-[data-palette='mono'] .theme-switch:before {
-  background: radial-gradient(ellipse at 50% 0%, #aeaead36, transparent 70%);
-}
-[data-palette='mono'] .lamp {
-  filter: grayscale(1) contrast(1.38);
-}
-[data-palette='mono'][data-theme='dark'] .lamp {
-  filter: grayscale(1) brightness(1.5);
-}
-[data-palette='mono'] .art::before,
+/* Preserve the neutral surfaces while letting illustrations and moving highlights keep their colors. */
 [data-palette='mono'] .chapter::before,
-[data-palette='mono'] .chapter::after,
-[data-palette='mono'] :is(.object, .traces, .surf, .credentials > div, .awards .recognition > div) {
+[data-palette='mono'] .chapter::after {
   filter: grayscale(1);
-}
-[data-palette='mono'] .art:after {
-  filter: grayscale(1) blur(6px);
-}
-[data-palette='mono'] .atlas canvas {
-  filter: grayscale(1) drop-shadow(0 18px 19px #0002);
-}
-[data-palette='mono'] .atlas i {
-  background: var(--paper);
 }
 [data-palette='mono'] :is(.profile, .journey, .awards):before {
   opacity: 0.73;
 }
-[data-palette='mono'] .timeline > div.reached:before {
-  box-shadow:
-    0 0 0 5px var(--paper),
-    0 0 0 6px var(--border);
-}
-[data-palette='mono'] .spine i {
-  box-shadow: none;
-}
-[data-palette='mono'] .projects .cover {
-  filter: grayscale(1);
-  transition:
-    transform 0.4s var(--ease),
-    filter 0.45s;
-}
-[data-palette='mono'] .projects .project:is(:hover, :focus-within) .cover {
-  filter: none;
-}
-[data-palette='mono'] :is(.cover, dialog) {
+[data-palette='mono'] :is(.landscape, .field, .atlas, .spine, .timeline, .cover, dialog) {
   --orange: #ff652a;
 }
-[data-palette='mono'] .stack-peek b {
-  background: white;
+[data-palette='mono'] .bar::after {
+  background: #ff652a;
+}
+[data-palette='mono'] .journey {
+  --warm: #dc692b;
+}
+[data-theme='dark'][data-palette='mono'] .journey {
+  --warm: #ff955c;
+}
+[data-palette='mono'] .sunburst {
+  color: #d78940;
+}
+[data-palette='mono'] .signature {
+  color: #ff763c;
 }
 [data-palette='mono'] #contact {
   --orange: #fff;
@@ -256,7 +230,7 @@
   mask-image: linear-gradient(90deg, #0008, transparent 12%, transparent 88%, #0008);
 }
 [data-palette='mono'] .traces {
-  opacity: 0.25;
+  opacity: 0.46;
   mask-image: radial-gradient(ellipse 50% 50% at 100% 0%, #000, transparent);
 }
 [data-palette='mono'] .filters button {
