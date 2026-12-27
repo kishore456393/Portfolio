@@ -43,8 +43,8 @@
     <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
 
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="covers.css" />
+    <link rel="stylesheet" href="styles.css?v=f124d146d7" />
+    <link rel="stylesheet" href="covers.css?v=4f80243993" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -62,19 +62,19 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="experience.css" />
-    <link rel="stylesheet" href="demos.css" />
-    <link rel="stylesheet" href="chapters.css" />
-    <link rel="stylesheet" href="studio.css" />
-    <script defer src="activity.js"></script>
-    <script defer src="chapters.js"></script>
-    <script defer src="assets/vendor/gsap.min.js"></script>
-    <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-    <script defer src="demos.js"></script>
-    <script defer src="experience.js"></script>
-    <script defer src="appearance.js"></script>
-    <script defer src="main.js"></script>
-    <script defer src="art.js"></script>
+    <link rel="stylesheet" href="experience.css?v=c724468d63" />
+    <link rel="stylesheet" href="demos.css?v=838792adf8" />
+    <link rel="stylesheet" href="chapters.css?v=ff0bab099c" />
+    <link rel="stylesheet" href="studio.css?v=a4e628a745" />
+    <script defer src="activity.js?v=dc099ddf19"></script>
+    <script defer src="chapters.js?v=1bd519ce19"></script>
+    <script defer src="assets/vendor/gsap.min.js?v=a54d1eac09"></script>
+    <script defer src="assets/vendor/ScrollTrigger.min.js?v=a3c80b6597"></script>
+    <script defer src="demos.js?v=a149c22d55"></script>
+    <script defer src="experience.js?v=45eb367b36"></script>
+    <script defer src="appearance.js?v=7e2065b95f"></script>
+    <script defer src="main.js?v=6b832c4929"></script>
+    <script defer src="art.js?v=4f74a0b18e"></script>
   </head>
   <body>
     <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -551,309 +551,333 @@
           </div>
         </div>
         <div class="projects" data-view="grid">
-          <article class="project" data-project="queue">
-            <div class="cover queue" aria-hidden="true">
-              <div class="scene">
-                <img src="assets/project/queue.jpg" width="1400" height="933" alt="" />
-                <i style="--x: 18; --y: 7; --w: 9; --h: 20" data-label="0.95"></i>
-                <i style="--x: 37; --y: 28; --w: 9; --h: 25" data-label="0.98"></i>
-                <i style="--x: 64; --y: 19; --w: 8; --h: 28" data-label="0.96"></i>
-                <i style="--x: 54; --y: 48; --w: 10; --h: 20" data-label="0.93"></i>
-                <i style="--x: 84; --y: 44; --w: 12; --h: 26" data-label="0.89"></i>
-                <i style="--x: 12; --y: 64; --w: 14; --h: 25" data-label="0.91"></i>
+          <details class="project" data-project="queue">
+            <summary>
+              <div class="cover queue" aria-hidden="true">
+                <div class="scene">
+                  <img src="assets/project/queue.jpg" width="1400" height="933" alt="" />
+                  <i style="--x: 18; --y: 7; --w: 9; --h: 20" data-label="0.95"></i>
+                  <i style="--x: 37; --y: 28; --w: 9; --h: 25" data-label="0.98"></i>
+                  <i style="--x: 64; --y: 19; --w: 8; --h: 28" data-label="0.96"></i>
+                  <i style="--x: 54; --y: 48; --w: 10; --h: 20" data-label="0.93"></i>
+                  <i style="--x: 84; --y: 44; --w: 12; --h: 26" data-label="0.89"></i>
+                  <i style="--x: 12; --y: 64; --w: 14; --h: 25" data-label="0.91"></i>
+                </div>
               </div>
-            </div>
-            <div class="caption">
+              <div class="caption">
+                <h3>
+                  AI Smart Queue <svg aria-hidden="true"><use href="#up-right" /></svg>
+                </h3>
+              </div>
+            </summary>
+            <div class="detail-body">
               <div class="category mono">Computer vision &nbsp;/&nbsp; Machine learning</div>
-              <h3>
-                <button aria-haspopup="dialog">
-                  AI Smart Queue <svg><use href="#up-right" /></svg>
-                </button>
-              </h3>
+              <div class="detail-description">
+                <ul class="project-tech" aria-label="Technologies and techniques">
+                  <li style="--tech-color: #3983c4">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-python" /></svg>Python
+                  </li>
+                  <li style="--tech-color: #15ab86">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-opencv" /></svg>OpenCV
+                  </li>
+                  <li style="--tech-color: #fd672b">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-focus" /></svg>YOLOv8
+                  </li>
+                  <li style="--tech-color: var(--ink)">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-flask" /></svg>Flask
+                  </li>
+                  <li style="--tech-color: #14acd2">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-react" /></svg>React
+                  </li>
+                  <li style="--tech-color: #20ba7a">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-supabase" /></svg>Supabase
+                  </li>
+                </ul>
+                <p>
+                  Which queue will move faster? I built a smart queue management system that uses live camera
+                  footage to estimate the wait in each line.
+                </p>
+                <ul>
+                  <li>Detected and counted people in video streams with OpenCV and YOLOv8.</li>
+                  <li>
+                    Used machine learning to estimate waiting times and identify peak hours from queue
+                    lengths.
+                  </li>
+                  <li>
+                    Built a live dashboard so staff can compare queues and decide when to open another
+                    counter.
+                  </li>
+                </ul>
+                <a
+                  class="btn solid"
+                  href="https://github.com/kishore456393/QueueWorking"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub <svg><use href="#up-right" /></svg
+                ></a>
+              </div>
             </div>
-            <template>
-              <ul class="project-tech" aria-label="Technologies and techniques">
-                <li style="--tech-color: #3983c4">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-python" /></svg>Python
-                </li>
-                <li style="--tech-color: #15ab86">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-opencv" /></svg>OpenCV
-                </li>
-                <li style="--tech-color: #fd672b">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-focus" /></svg>YOLOv8
-                </li>
-                <li style="--tech-color: var(--ink)">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-flask" /></svg>Flask
-                </li>
-                <li style="--tech-color: #14acd2">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-react" /></svg>React
-                </li>
-                <li style="--tech-color: #20ba7a">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-supabase" /></svg>Supabase
-                </li>
-              </ul>
-              <p>
-                Which queue will move faster? I built a smart queue management system that uses live camera
-                footage to estimate the wait in each line.
-              </p>
-              <ul>
-                <li>Detected and counted people in video streams with OpenCV and YOLOv8.</li>
-                <li>
-                  Used machine learning to estimate waiting times and identify peak hours from queue lengths.
-                </li>
-                <li>
-                  Built a live dashboard so staff can compare queues and decide when to open another counter.
-                </li>
-              </ul>
-              <a
-                class="btn solid"
-                href="https://github.com/kishore456393/QueueWorking"
-                target="_blank"
-                rel="noopener"
-                >View on GitHub <svg><use href="#up-right" /></svg
-              ></a>
-            </template>
-          </article>
-          <article class="project" data-project="eco">
-            <div class="cover eco" aria-hidden="true">
-              <div class="scene">
-                <div class="product-brand">
-                  <svg viewBox="0 0 32 32">
-                    <path
-                      d="M5 27V4l4 2 4-2 4 2 4-2 4 2v9M10 11h9m-9 5h4M12 26q1-9 18-8-1 13-13 11m-9 1 14-7"
-                    /></svg
-                  >EcoReceipt
-                </div>
-                <div class="mobile">
-                  <div class="screen">
-                    <div class="status">9:41 <i></i><span>▮▮▮ &nbsp; ◼</span></div>
-                    <strong>EcoReceipt</strong>
-                    <div class="paper">
-                      <b>Sharma General Store</b><small>DIGITAL RECEIPT</small>
-                      <img width="116" height="116" src="assets/project/eco-qr.svg" alt="" />
-                      <small>Scan to view receipt</small>
-                      <div>Rice 5 kg <span>₹320</span></div>
-                      <div>Toor Dal 1 kg <span>₹145</span></div>
-                      <div>Mustard Oil 1 L <span>₹198</span></div>
-                      <div class="total">Total<span>₹663</span></div>
+          </details>
+          <details class="project" data-project="eco">
+            <summary>
+              <div class="cover eco" aria-hidden="true">
+                <div class="scene">
+                  <div class="product-brand">
+                    <svg viewBox="0 0 32 32">
+                      <path
+                        d="M5 27V4l4 2 4-2 4 2 4-2 4 2v9M10 11h9m-9 5h4M12 26q1-9 18-8-1 13-13 11m-9 1 14-7"
+                      /></svg
+                    >EcoReceipt
+                  </div>
+                  <div class="mobile">
+                    <div class="screen">
+                      <div class="status">9:41 <i></i><span>▮▮▮ &nbsp; ◼</span></div>
+                      <strong>EcoReceipt</strong>
+                      <div class="paper">
+                        <b>Sharma General Store</b><small>DIGITAL RECEIPT</small>
+                        <img width="116" height="116" src="assets/project/eco-qr.svg" alt="" />
+                        <small>Scan to view receipt</small>
+                        <div>Rice 5 kg <span>₹320</span></div>
+                        <div>Toor Dal 1 kg <span>₹145</span></div>
+                        <div>Mustard Oil 1 L <span>₹198</span></div>
+                        <div class="total">Total<span>₹663</span></div>
+                      </div>
+                      <div class="pay">Pay via UPI</div>
                     </div>
-                    <div class="pay">Pay via UPI</div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="caption">
+              <div class="caption">
+                <h3>
+                  EcoReceipt <svg aria-hidden="true"><use href="#up-right" /></svg>
+                </h3>
+              </div>
+            </summary>
+            <div class="detail-body">
               <div class="category mono">Full-stack &nbsp;/&nbsp; Retail</div>
-              <h3>
-                <button aria-haspopup="dialog">
-                  EcoReceipt <svg><use href="#up-right" /></svg>
-                </button>
-              </h3>
-            </div>
-            <template>
-              <ul class="project-tech" aria-label="Technologies and techniques">
-                <li style="--tech-color: var(--ink)">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-nextdotjs" /></svg>Next.js
-                </li>
-                <li style="--tech-color: #7b6be1">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-prisma" /></svg>Prisma
-                </li>
-                <li style="--tech-color: #4189c6">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-postgresql" /></svg>PostgreSQL
-                </li>
-                <li style="--tech-color: #20ba7a">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-supabase" /></svg>Supabase
-                </li>
-                <li style="--tech-color: #4285f4">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-google" /></svg>Google OAuth
-                </li>
-              </ul>
-              <p>
-                I built a paperless billing platform for Indian retailers. A customer can scan a QR code,
-                review an itemised receipt on their phone and pay with UPI.
-              </p>
-              <ul>
-                <li>Added barcode lookup, inventory tracking and low-stock alerts for shopkeepers.</li>
-                <li>Built mobile self-checkout with digital receipts delivered by QR code, SMS or email.</li>
-                <li>
-                  Created a dashboard for revenue trends and top-selling products, secured sign-in with Google
-                  OAuth, and deployed on Vercel.
-                </li>
-              </ul>
-              <a class="btn solid" href="https://eco-receipt.vercel.app/" target="_blank" rel="noopener"
-                >Live demo <svg><use href="#up-right" /></svg
-              ></a>
-              <a class="btn" href="https://github.com/kishore456393/EcoReceipt" target="_blank" rel="noopener"
-                >GitHub <svg><use href="#up-right" /></svg
-              ></a>
-            </template>
-          </article>
-          <article class="project" data-project="monitor">
-            <div class="cover monitor" aria-hidden="true">
-              <div class="scene">
-                <img src="assets/project/monitor.jpg" loading="lazy" width="1400" height="933" alt="" /><span
-                  class="rec mono"
-                  >CAM 01</span
-                ><span class="focus"></span>
+              <div class="detail-description">
+                <ul class="project-tech" aria-label="Technologies and techniques">
+                  <li style="--tech-color: var(--ink)">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-nextdotjs" /></svg>Next.js
+                  </li>
+                  <li style="--tech-color: #7b6be1">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-prisma" /></svg>Prisma
+                  </li>
+                  <li style="--tech-color: #4189c6">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-postgresql" /></svg>PostgreSQL
+                  </li>
+                  <li style="--tech-color: #20ba7a">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-supabase" /></svg>Supabase
+                  </li>
+                  <li style="--tech-color: #4285f4">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-google" /></svg>Google OAuth
+                  </li>
+                </ul>
+                <p>
+                  I built a paperless billing platform for Indian retailers. A customer can scan a QR code,
+                  review an itemised receipt on their phone and pay with UPI.
+                </p>
+                <ul>
+                  <li>Added barcode lookup, inventory tracking and low-stock alerts for shopkeepers.</li>
+                  <li>
+                    Built mobile self-checkout with digital receipts delivered by QR code, SMS or email.
+                  </li>
+                  <li>
+                    Created a dashboard for revenue trends and top-selling products, secured sign-in with
+                    Google OAuth, and deployed on Vercel.
+                  </li>
+                </ul>
+                <a class="btn solid" href="https://eco-receipt.vercel.app/" target="_blank" rel="noopener"
+                  >Live demo <svg><use href="#up-right" /></svg
+                ></a>
+                <a
+                  class="btn"
+                  href="https://github.com/kishore456393/EcoReceipt"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub <svg><use href="#up-right" /></svg
+                ></a>
               </div>
             </div>
-            <div class="caption">
+          </details>
+          <details class="project" data-project="monitor">
+            <summary>
+              <div class="cover monitor" aria-hidden="true">
+                <div class="scene">
+                  <img
+                    src="assets/project/monitor.jpg"
+                    loading="lazy"
+                    width="1400"
+                    height="933"
+                    alt=""
+                  /><span class="rec mono">CAM 01</span><span class="focus"></span>
+                </div>
+              </div>
+              <div class="caption">
+                <h3>
+                  Vision Monitor <svg aria-hidden="true"><use href="#up-right" /></svg>
+                </h3>
+              </div>
+            </summary>
+            <div class="detail-body">
               <div class="category mono">Computer vision &nbsp;/&nbsp; Industry</div>
-              <h3>
-                <button aria-haspopup="dialog">
-                  Vision Monitor <svg><use href="#up-right" /></svg>
-                </button>
-              </h3>
-            </div>
-            <template>
-              <ul class="project-tech" aria-label="Technologies and techniques">
-                <li style="--tech-color: #fd672b">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-focus" /></svg>YOLO
-                </li>
-                <li style="--tech-color: #4279e9">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-track" /></svg>Multi-object tracking
-                </li>
-                <li style="--tech-color: #11a288">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-face" /></svg>Facial recognition
-                </li>
-              </ul>
-              <p>
-                I designed a monitoring and reporting system that turns live CCTV footage from manufacturing
-                floors into events for managers to review.
-              </p>
-              <ul>
-                <li>Combined YOLO detection with multi-object tracking across video frames.</li>
-                <li>Used facial recognition to associate events with enrolled employees.</li>
-                <li>
-                  Flagged possible phone use, inactivity and unusual rest periods for human review in a
-                  reporting dashboard.
-                </li>
-              </ul>
-              <a
-                class="btn solid"
-                href="https://github.com/kishore456393/FinalYear"
-                target="_blank"
-                rel="noopener"
-                >View on GitHub <svg><use href="#up-right" /></svg
-              ></a>
-            </template>
-          </article>
-          <article class="project" data-project="travel">
-            <div class="cover travel" aria-hidden="true">
-              <div class="scene">
-                <img src="assets/project/explorer.jpg" loading="lazy" width="1400" height="1050" alt="" />
-                <div>
-                  <svg viewBox="0 0 50 32"><path d="M2 29 17 4l9 15 7-12 15 22H2m10 0 7-12 7 12" /></svg
-                  >Northeast <i>Explorer</i>
-                </div>
+              <div class="detail-description">
+                <ul class="project-tech" aria-label="Technologies and techniques">
+                  <li style="--tech-color: #fd672b">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-focus" /></svg>YOLO
+                  </li>
+                  <li style="--tech-color: #4279e9">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-track" /></svg>Multi-object
+                    tracking
+                  </li>
+                  <li style="--tech-color: #11a288">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-face" /></svg>Facial recognition
+                  </li>
+                </ul>
+                <p>
+                  I designed a monitoring and reporting system that turns live CCTV footage from manufacturing
+                  floors into events for managers to review.
+                </p>
+                <ul>
+                  <li>Combined YOLO detection with multi-object tracking across video frames.</li>
+                  <li>Used facial recognition to associate events with enrolled employees.</li>
+                  <li>
+                    Flagged possible phone use, inactivity and unusual rest periods for human review in a
+                    reporting dashboard.
+                  </li>
+                </ul>
+                <a
+                  class="btn solid"
+                  href="https://github.com/kishore456393/FinalYear"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub <svg><use href="#up-right" /></svg
+                ></a>
               </div>
             </div>
-            <div class="caption">
+          </details>
+          <details class="project" data-project="travel">
+            <summary>
+              <div class="cover travel" aria-hidden="true">
+                <div class="scene">
+                  <img src="assets/project/explorer.jpg" loading="lazy" width="1400" height="1050" alt="" />
+                  <div>
+                    <svg viewBox="0 0 50 32"><path d="M2 29 17 4l9 15 7-12 15 22H2m10 0 7-12 7 12" /></svg
+                    >Northeast <i>Explorer</i>
+                  </div>
+                </div>
+              </div>
+              <div class="caption">
+                <h3>
+                  Northeast Explorer <svg aria-hidden="true"><use href="#up-right" /></svg>
+                </h3>
+              </div>
+            </summary>
+            <div class="detail-body">
               <div class="category mono">Web development &nbsp;/&nbsp; Tourism</div>
-              <h3>
-                <button aria-haspopup="dialog">
-                  Northeast Explorer <svg><use href="#up-right" /></svg>
-                </button>
-              </h3>
+              <div class="detail-description">
+                <ul class="project-tech" aria-label="Technologies and techniques">
+                  <li style="--tech-color: #3983c4">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-python" /></svg>Python
+                  </li>
+                  <li style="--tech-color: #e8b900">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-javascript" /></svg>JavaScript
+                  </li>
+                  <li style="--tech-color: #f35a2d">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-html5" /></svg>HTML
+                  </li>
+                  <li style="--tech-color: #367ce2">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-css3" /></svg>CSS
+                  </li>
+                  <li style="--tech-color: #1c93bb">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-mysql" /></svg>MySQL
+                  </li>
+                </ul>
+                <p>
+                  I built a travel planning platform for people exploring the natural landscapes and cultural
+                  sites of Northeast India.
+                </p>
+                <ul>
+                  <li>
+                    Combined interactive maps and location-based services to help visitors discover nearby
+                    places.
+                  </li>
+                  <li>Added AI recommendations for destinations and tools for planning a trip.</li>
+                  <li>Designed a responsive, mobile-first interface with search engine optimisation.</li>
+                </ul>
+              </div>
             </div>
-            <template>
-              <ul class="project-tech" aria-label="Technologies and techniques">
-                <li style="--tech-color: #3983c4">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-python" /></svg>Python
-                </li>
-                <li style="--tech-color: #e8b900">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-javascript" /></svg>JavaScript
-                </li>
-                <li style="--tech-color: #f35a2d">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-html5" /></svg>HTML
-                </li>
-                <li style="--tech-color: #367ce2">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-css3" /></svg>CSS
-                </li>
-                <li style="--tech-color: #1c93bb">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-mysql" /></svg>MySQL
-                </li>
-              </ul>
-              <p>
-                I built a travel planning platform for people exploring the natural landscapes and cultural
-                sites of Northeast India.
-              </p>
-              <ul>
-                <li>
-                  Combined interactive maps and location-based services to help visitors discover nearby
-                  places.
-                </li>
-                <li>Added AI recommendations for destinations and tools for planning a trip.</li>
-                <li>Designed a responsive, mobile-first interface with search engine optimisation.</li>
-              </ul>
-            </template>
-          </article>
-          <article class="project" data-project="student">
-            <div class="cover student" aria-hidden="true">
-              <div class="scene">
-                <div class="records">
-                  <div class="record-nav">
-                    <b>✦ &nbsp;Campus</b><span>Overview</span><span>Students</span><span>Courses</span>
-                  </div>
-                  <div class="sheet">
-                    <div>Students <b>+ Add student</b></div>
-                    <div>ID<span>Student</span><span>Course</span></div>
-                    <div>01<span>Dev Sharma</span><span>Data Science</span></div>
-                    <div>02<span>Aisha Khan</span><span>Design</span></div>
-                    <div>03<span>Ravi Kumar</span><span>Engineering</span></div>
-                    <div>04<span>Priya Ravi</span><span>Statistics</span></div>
-                    <div>05<span>Sam Wilson</span><span>Mathematics</span></div>
+          </details>
+          <details class="project" data-project="student">
+            <summary>
+              <div class="cover student" aria-hidden="true">
+                <div class="scene">
+                  <div class="records">
+                    <div class="record-nav">
+                      <b>✦ &nbsp;Campus</b><span>Overview</span><span>Students</span><span>Courses</span>
+                    </div>
+                    <div class="sheet">
+                      <div>Students <b>+ Add student</b></div>
+                      <div>ID<span>Student</span><span>Course</span></div>
+                      <div>01<span>Dev Sharma</span><span>Data Science</span></div>
+                      <div>02<span>Aisha Khan</span><span>Design</span></div>
+                      <div>03<span>Ravi Kumar</span><span>Engineering</span></div>
+                      <div>04<span>Priya Ravi</span><span>Statistics</span></div>
+                      <div>05<span>Sam Wilson</span><span>Mathematics</span></div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="caption">
+              <div class="caption">
+                <h3>
+                  Student Management <svg aria-hidden="true"><use href="#up-right" /></svg>
+                </h3>
+              </div>
+            </summary>
+            <div class="detail-body">
               <div class="category mono">Full-stack &nbsp;/&nbsp; Education</div>
-              <h3>
-                <button aria-haspopup="dialog">
-                  Student Management <svg><use href="#up-right" /></svg>
-                </button>
-              </h3>
+              <div class="detail-description">
+                <ul class="project-tech" aria-label="Technologies and techniques">
+                  <li style="--tech-color: #69ac4e">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-nodedotjs" /></svg>Node.js
+                  </li>
+                  <li style="--tech-color: var(--ink)">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-express" /></svg>Express
+                  </li>
+                  <li style="--tech-color: #1c93bb">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-mysql" /></svg>MySQL
+                  </li>
+                  <li style="--tech-color: #e8b900">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-javascript" /></svg>JavaScript
+                  </li>
+                  <li style="--tech-color: #e87632">
+                    <svg class="brand" aria-hidden="true"><use href="#mark-rest" /></svg>REST API
+                  </li>
+                </ul>
+                <p>
+                  I built a full-stack student management system to keep student, course and enrolment records
+                  together in one place.
+                </p>
+                <ul>
+                  <li>Designed a relational MySQL database for students, courses and enrolment.</li>
+                  <li>
+                    Built a REST API in Node.js and Express for creating, reading, updating and deleting
+                    records.
+                  </li>
+                  <li>
+                    Connected the responsive dashboard to the API with asynchronous JavaScript and Fetch.
+                  </li>
+                </ul>
+                <a
+                  class="btn solid"
+                  href="https://github.com/kishore456393/MiniStudentManagement"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub <svg><use href="#up-right" /></svg
+                ></a>
+              </div>
             </div>
-            <template>
-              <ul class="project-tech" aria-label="Technologies and techniques">
-                <li style="--tech-color: #69ac4e">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-nodedotjs" /></svg>Node.js
-                </li>
-                <li style="--tech-color: var(--ink)">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-express" /></svg>Express
-                </li>
-                <li style="--tech-color: #1c93bb">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-mysql" /></svg>MySQL
-                </li>
-                <li style="--tech-color: #e8b900">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-javascript" /></svg>JavaScript
-                </li>
-                <li style="--tech-color: #e87632">
-                  <svg class="brand" aria-hidden="true"><use href="#mark-rest" /></svg>REST API
-                </li>
-              </ul>
-              <p>
-                I built a full-stack student management system to keep student, course and enrolment records
-                together in one place.
-              </p>
-              <ul>
-                <li>Designed a relational MySQL database for students, courses and enrolment.</li>
-                <li>
-                  Built a REST API in Node.js and Express for creating, reading, updating and deleting
-                  records.
-                </li>
-                <li>Connected the responsive dashboard to the API with asynchronous JavaScript and Fetch.</li>
-              </ul>
-              <a
-                class="btn solid"
-                href="https://github.com/kishore456393/MiniStudentManagement"
-                target="_blank"
-                rel="noopener"
-                >View on GitHub <svg><use href="#up-right" /></svg
-              ></a>
-            </template>
-          </article>
+          </details>
         </div>
       </section>
       <section class="container section" id="about" aria-labelledby="about-title">

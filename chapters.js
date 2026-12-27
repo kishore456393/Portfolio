@@ -39,7 +39,7 @@
     }
     const parent = dialog.open ? dialog : document.body;
     if (pointer.parentNode !== parent) parent.append(pointer);
-    // The project button spans the whole card. Keep the large badge over the image only.
+    // The project summary spans the whole card. Keep the large badge over the image only.
     const cover = el.closest('.projects[data-view=grid] .project')?.querySelector('.cover');
     const onCover = !!cover && my < cover.getBoundingClientRect().bottom;
     if (el !== over || onCover !== (pointer.dataset.mode === 'badge')) {

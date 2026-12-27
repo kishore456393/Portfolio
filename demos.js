@@ -238,7 +238,7 @@
 
   // Animate from the selected cover in viewport coordinates, including compact list view.
   function expand(reverse) {
-    if (paused()) return;
+    if (paused() || !dialog.animate) return;
     const rect = project.querySelector('.cover').getBoundingClientRect();
     const target = dialog.getBoundingClientRect();
     const dx = rect.left + rect.width / 2 - target.left - target.width / 2;
@@ -266,21 +266,27 @@
     if (transition) transition.onfinish = () => dialog.close();
     else dialog.close();
   }
+  // A summary opens inline by default. Suppress that only once the modal is actually open.
+  if (typeof dialog.showModal !== 'function') return;
   document.querySelectorAll('.project').forEach((card) => {
-    card.querySelector('button').onclick = () => {
+    const summary = card.querySelector('summary');
+    summary.setAttribute('aria-haspopup', 'dialog');
+    summary.addEventListener('click', (event) => {
+      if (card.open || dialog.open) return;
       project = card;
-      trigger = card.querySelector('button');
+      trigger = summary;
       closing = false;
       cover.replaceChildren(card.querySelector('.cover').cloneNode(true));
-      dialog.querySelector('#project-name').textContent = trigger.textContent.trim();
+      dialog.querySelector('#project-name').textContent = summary.querySelector('h3').textContent.trim();
       dialog.querySelector('.category').textContent = card.querySelector('.category').textContent;
-      const description = card.querySelector('template').content.cloneNode(true);
-      dialog.querySelector('.detail-description').replaceChildren(description);
+      const description = card.querySelector('.detail-description');
+      dialog.querySelector('.detail-description').replaceWith(description.cloneNode(true));
       display(false);
       dialog.showModal();
+      event.preventDefault();
       dialog.scrollTop = 0;
       transition = expand(false);
-    };
+    });
   });
   close.onclick = dismiss;
   dialog.addEventListener('cancel', (e) => {

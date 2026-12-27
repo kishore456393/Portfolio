@@ -579,24 +579,33 @@ h3 {
   font-size: clamp(23px, 2vw, 32px);
   line-height: 1.23;
 }
+/* The cover and caption form one native, keyboard-accessible disclosure. */
+.project > summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  border-radius: 12px;
+}
+.project > summary::-webkit-details-marker {
+  display: none;
+}
+.project > .detail-body {
+  padding: 20px 0;
+}
+.project > .detail-body .category {
+  margin-bottom: 14px;
+}
+.project[open] .caption svg {
+  transform: rotate(180deg);
+}
 .caption h3 {
-  margin-top: 6px;
-}
-.caption button {
-  letter-spacing: inherit;
   display: flex;
+  gap: 8px;
   align-items: center;
-  width: 100%;
   justify-content: space-between;
-  text-align: left;
 }
-.caption button::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-.caption button svg {
+.caption h3 svg {
   font-size: 0.87em;
   transition:
     color 0.3s,
@@ -606,14 +615,14 @@ h3 {
 .projects[data-view='list'] {
   display: block;
 }
-.projects[data-view='list'] article {
+.projects[data-view='list'] .project > summary {
   display: flex;
   align-items: center;
   gap: 3%;
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
 }
-.projects[data-view='list'] article:first-child {
+.projects[data-view='list'] .project:first-child > summary {
   border-top: 1px solid var(--line);
 }
 .projects[data-view='list'] .cover {
@@ -625,12 +634,6 @@ h3 {
 .projects[data-view='list'] .caption {
   flex: 1;
   margin: 0;
-}
-.projects[data-view='list'] .caption h3 {
-  margin-top: 4px;
-}
-.projects[data-view='list'] .category {
-  font-size: 11px;
 }
 .reset {
   display: flex;
@@ -1066,7 +1069,7 @@ dialog::backdrop {
     color: #111;
   }
   .btn:hover svg,
-  .project:hover button svg {
+  .project:hover .caption svg {
     transform: translate(2px, -2px);
   }
   .actions .solid:hover svg {
@@ -1087,7 +1090,7 @@ dialog::backdrop {
   h2:hover svg {
     transform: rotate(90deg);
   }
-  .project:hover button svg,
+  .project:hover .caption svg,
   .dark a:hover,
   .email button:hover {
     color: var(--orange);
@@ -1152,9 +1155,6 @@ dialog::backdrop {
     padding-left: 17px;
     font-size: 13px;
   }
-  .project:nth-child(n + 3) .category {
-    font-size: 10px;
-  }
   .caption h3 {
     font-size: 22px;
   }
@@ -1201,9 +1201,6 @@ dialog::backdrop {
   }
   .caption h3 {
     font-size: 20px;
-  }
-  .projects[data-view='grid'] .project:nth-child(n + 3) .category {
-    font-size: 9px;
   }
   .skills dt {
     flex-basis: 32%;
@@ -1304,10 +1301,6 @@ dialog::backdrop {
   .project,
   .project:nth-child(-n + 2) {
     grid-column: span 1;
-  }
-  .projects .project .category,
-  .projects[data-view='grid'] .project:nth-child(n + 3) .category {
-    font-size: 10px;
   }
   .section-head {
     margin-bottom: 26px;
@@ -1466,15 +1459,12 @@ dialog::backdrop {
     width: 20%;
     aspect-ratio: 1;
   }
-  .projects[data-view='list'] article {
+  .projects[data-view='list'] .project > summary {
     gap: 14px;
     padding-block: 15px;
   }
   .projects[data-view='list'] .caption h3 {
     font-size: 17px;
-  }
-  .projects[data-view='list'] .category {
-    font-size: 9px;
   }
   .cover {
     border-radius: 11px;
@@ -1484,7 +1474,6 @@ dialog::backdrop {
   }
   .caption h3 {
     font-size: 23px;
-    margin-top: 4px;
   }
   .story p:first-child {
     font-size: 21px;

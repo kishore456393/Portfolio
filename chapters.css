@@ -759,7 +759,7 @@ footer > a {
   html.pointer-on select {
     cursor: default !important;
   }
-  html.pointer-on:has(.pointer-ring[data-mode='badge'].show) .projects[data-view='grid'] .project button {
+  html.pointer-on:has(.pointer-ring[data-mode='badge'].show) .projects[data-view='grid'] .project > summary {
     cursor: none !important;
   }
 }
