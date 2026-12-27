@@ -139,32 +139,6 @@
 [data-palette='mono'] .surf {
   opacity: 0.72;
 }
-[data-palette='mono'] .pointer-ring span {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--paper) 55%, transparent);
-}
-[data-palette='mono'] .pointer-ring[data-mode='link'] span {
-  background: #92929226;
-}
-[data-palette='mono'] .pointer-ring:is([data-mode='hint'], [data-mode='badge']) span {
-  background: var(--ink);
-  color: var(--paper);
-}
-@media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
-  html[data-palette='mono'].pointer-on,
-  html[data-palette='mono'].pointer-on body *,
-  html[data-palette='mono'].pointer-on dialog::backdrop {
-    cursor:
-      url(assets/ink.svg) 8 8,
-      auto !important;
-  }
-  html[data-palette='mono'].pointer-on :is(input, textarea, [contenteditable='true']) {
-    cursor: text !important;
-  }
-  html[data-palette='mono'].pointer-on select {
-    cursor: default !important;
-  }
-}
 @media (hover: hover) {
   [data-palette='mono'] .solid:hover {
     background: var(--tertiary);

@@ -4,18 +4,19 @@
   const $ = (s) => document.querySelector(s),
     $$ = (s) => [...document.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  const fine = matchMedia('(hover:hover) and (pointer:fine) and (forced-colors:none)');
+  const forcedColors = matchMedia('(forced-colors: active)');
   const moving = () => !reduced.matches && !root.dataset.paused;
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
   // Native cursor plus a lightweight contextual follower, including the top-layer project dialog.
   const pointer = $('.pointer-ring'),
-    message = pointer.firstElementChild,
+    message = pointer.querySelector('b'),
     dialog = $('#details');
   let mx = 0,
     my = 0,
     px = 0,
     py = 0,
+    previousFrame,
     following,
     over;
   function hide() {
@@ -26,39 +27,50 @@
     over = null;
   }
   function follow() {
-    const close = Math.abs(mx - px) + Math.abs(my - py) < 0.55;
-    px = close ? mx : px + (mx - px) * 0.36;
-    py = close ? my : py + (my - py) * 0.36;
+    // Keep the same short easing time on both slow and high-refresh displays.
+    const now = performance.now();
+    const step = following ? 1 - Math.exp(-(now - previousFrame) / 32) : 0.4;
+    previousFrame = now;
+    const close = !moving() || Math.abs(mx - px) + Math.abs(my - py) < 0.55;
+    px = close ? mx : px + (mx - px) * step;
+    py = close ? my : py + (my - py) * step;
     pointer.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
     following = close ? 0 : requestAnimationFrame(follow);
   }
   function point(el) {
-    if (!el || el.closest('input,textarea,select,[contenteditable=true]')) {
+    if (!el || el.closest('select')) {
       hide();
       return;
     }
     const parent = dialog.open ? dialog : document.body;
     if (pointer.parentNode !== parent) parent.append(pointer);
     // The project summary spans the whole card. Keep the large badge over the image only.
-    const cover = el.closest('.projects[data-view=grid] .project')?.querySelector('.cover');
-    const onCover = !!cover && my < cover.getBoundingClientRect().bottom;
-    if (el !== over || onCover !== (pointer.dataset.mode === 'badge')) {
+    const onCover = el.closest('.projects[data-view=grid] .cover');
+    if (el !== over || !!onCover !== (pointer.dataset.mode === 'badge')) {
       over = el;
       let mode = '',
         label = '';
-      if (onCover) {
+      if (el.closest('input,textarea,[contenteditable=true]')) mode = 'text';
+      else if (onCover) {
         mode = 'badge';
-        label = 'View ↗';
+        label = 'View';
       } else if (el.closest('.theme-switch')) label = 'Pull ↓';
       else if (el.closest('.email button')) label = 'Copy';
-      else if (el.closest('.credentials a')) label = 'Verify ↗';
-      else if (el.closest('.atlas')) label = 'Map ↗';
+      else if (el.closest('.credentials a')) label = 'Verify';
+      else if (el.closest('a[href^="mailto:"]')) label = 'Email';
+      else if (el.closest('a[href^="tel:"]')) label = 'Call';
+      else if (el.closest('.atlas')) label = 'Map';
+      else if (el.closest('a[target="_blank"]')) label = 'Open';
       else if (el.closest('.art canvas,.credentials')) label = 'Drag';
       else if (el.closest('.skills dd')) {
         mode = 'skill';
         pointer.style.setProperty('--glow', el.closest('dd').style.getPropertyValue('--hue'));
       } else if (el.closest('a,button,summary')) mode = 'link';
       pointer.dataset.mode = mode || (label ? 'hint' : 'default');
+      pointer.classList.toggle(
+        'outbound',
+        !!onCover || !!el.closest('a[target="_blank"],a[href^="mailto:"],a[href^="tel:"]')
+      );
       message.textContent = label;
     }
     if (!pointer.classList.contains('show')) {
@@ -67,19 +79,23 @@
       pointer.classList.add('show');
       root.classList.add('pointer-on');
     }
-    pointer.classList.toggle('above', my > innerHeight - 52);
+    pointer.classList.toggle('above', my > innerHeight - 70);
+    pointer.classList.toggle('left-edge', mx < 50);
+    pointer.classList.toggle('right-edge', mx > innerWidth - 50);
     if (!following) follow();
   }
   document.addEventListener(
     'pointermove',
     (e) => {
-      if (e.pointerType !== 'mouse' || !fine.matches || !moving()) {
+      // A mouse can also be attached to a device whose primary input is touch.
+      if (e.pointerType !== 'mouse' || forcedColors.matches) {
         hide();
         return;
       }
       mx = e.clientX;
       my = e.clientY;
       point(e.target);
+      if (!moving()) return;
       const skill = e.target.closest('.skills dd');
       const cover = e.target.closest('.projects[data-view=grid] .project');
       const zone = skill || cover;
@@ -110,7 +126,10 @@
       el.style.removeProperty('--ry');
     });
   });
-  document.addEventListener('pointerdown', () => pointer.classList.add('down'));
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') pointer.classList.add('down');
+    else hide();
+  });
   document.addEventListener('pointerup', () => pointer.classList.remove('down'));
   document.addEventListener('keydown', hide);
   document.addEventListener('pointercancel', hide);
@@ -132,6 +151,7 @@
     refreshPointer();
   }
   document.addEventListener('scroll', progress, { passive: true });
+  dialog.addEventListener('scroll', refreshPointer, { passive: true });
   progress();
 
   // Draw independent vector backgrounds. Only visible chapters animate.
@@ -502,7 +522,7 @@
     frame = requestAnimationFrame(animate);
   }
   function motion() {
-    if (!moving() || document.hidden) hide();
+    if (document.hidden) hide();
     cancelAnimationFrame(frame);
     night = root.dataset.theme === 'dark';
     if (!moving()) offset = 0;
@@ -519,7 +539,7 @@
   document.addEventListener('motionchange', motion);
   document.addEventListener('visibilitychange', motion);
   reduced.addEventListener('change', motion);
-  fine.addEventListener('change', hide);
+  forcedColors.addEventListener('change', hide);
   let counted = false;
   function count() {
     if (counted) return;
