@@ -942,7 +942,7 @@ dialog::backdrop {
   line-height: 1.55;
   letter-spacing: -0.012em;
 }
-.detail-body p:first-child {
+.detail-description > p:first-of-type {
   font-size: 17px;
   color: var(--ink);
 }
@@ -956,35 +956,14 @@ dialog::backdrop {
 .detail-body li::marker {
   color: var(--orange);
 }
-/* Share the same technology list between project captions and the detail dialog. */
-.project-tech,
 .detail-body .project-tech {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
   list-style: none;
-  margin: 14px 0 0;
+  margin: 0 0 20px;
   padding: 0;
 }
-.caption .project-tech {
-  container: tech / inline-size;
-}
-@container tech (min-width: 370px) and (max-width: 445px) {
-  .caption .project-tech li {
-    padding: 5px 6px;
-    font-size: 12px;
-    gap: 4px;
-  }
-  .caption .project-tech .brand {
-    font-size: 14px;
-  }
-}
-.detail-body .project-tech {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-  margin-top: 18px;
-}
-.project-tech li,
 .detail-body .project-tech li {
   display: inline-flex;
   align-items: center;
@@ -1012,66 +991,18 @@ dialog::backdrop {
 .projects[data-view='list'] .caption {
   min-width: 0;
 }
-.projects[data-view='list'] .project-tech {
-  margin-top: 9px;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html:not([data-paused]) .caption .project-tech li {
-    transition:
-      transform 0.3s var(--ease),
-      border-color 0.25s,
-      background-color 0.25s;
-    transition-delay: var(--lag, 0ms);
-  }
-  html:not([data-paused]) .project:is(:hover, :focus-within) .project-tech li {
-    transform: translateY(-2px);
-    background: color-mix(in srgb, var(--tech-color) 5%, var(--surface));
-    border-color: color-mix(in srgb, var(--tech-color) 33%, var(--line));
-  }
-  .caption .project-tech li:nth-child(2) {
-    --lag: 30ms;
-  }
-  .caption .project-tech li:nth-child(3) {
-    --lag: 60ms;
-  }
-  .caption .project-tech li:nth-child(4) {
-    --lag: 90ms;
-  }
-  .caption .project-tech li:nth-child(5) {
-    --lag: 120ms;
-  }
-  .caption .project-tech li:nth-child(6) {
-    --lag: 150ms;
-  }
-}
-@media (max-width: 1120px) {
-  .project-tech {
+@media (max-width: 700px) {
+  .detail-body .project-tech {
     gap: 6px;
-    margin-top: 11px;
+    margin-bottom: 16px;
   }
-  .project-tech li {
-    font-size: 12px;
-    padding: 5px 8px;
+  .detail-body .project-tech li {
     gap: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
   }
   .project-tech .brand {
     font-size: 15px;
-  }
-}
-@media (max-width: 700px) {
-  .projects[data-view='list'] article {
-    align-items: flex-start;
-  }
-  .projects[data-view='list'] .project-tech {
-    gap: 5px;
-  }
-  .projects[data-view='list'] .project-tech li {
-    padding: 4px 6px;
-    font-size: 11px;
-    gap: 4px;
-  }
-  .projects[data-view='list'] .project-tech .brand {
-    font-size: 13px;
   }
 }
 .detail-body .btn {

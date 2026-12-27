@@ -275,9 +275,6 @@
       dialog.querySelector('#project-name').textContent = trigger.textContent.trim();
       dialog.querySelector('.category').textContent = card.querySelector('.category').textContent;
       const description = card.querySelector('template').content.cloneNode(true);
-      const tech = card.querySelector('.project-tech').cloneNode(true);
-      const link = description.querySelector('.btn');
-      description.insertBefore(tech, link);
       dialog.querySelector('.detail-description').replaceChildren(description);
       display(false);
       dialog.showModal();

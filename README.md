@@ -12,7 +12,7 @@ The site is configured for <https://kishore456393.github.io/Portfolio/>. Place t
 
 ## Editing
 
-- `index.html` contains the page copy, links, inline icons and project details. Edit each project's template to change the detail view. The technology cards in each caption's `.project-tech` list also appear in the expanded project. Update the project count and About metrics if you add entries.
+- `index.html` contains the page copy, links, inline icons and project details. Edit each project's template to change the detail view. The `.project-tech` list at the start of each template shows technology cards directly below the title when the project opens. Update the project count and About metrics if you add entries.
 - `styles.css` controls typography, spacing, responsive layouts, motion and colour. `covers.css` draws the project artwork.
 - `main.js` handles the menu, current section, project views, contact form and email copy button. The form creates a draft in the visitor's email app. The visitor sends it from there. The page also offers a direct email address and a telephone link.
 - `appearance.js` controls the lamp, theme transition, Dindigul clock and pause button. Pull the cord, tap the lamp or focus it and press Enter or Space to switch themes. The site follows the system colour scheme until a visitor chooses their own. The palette button switches independently between black-and-white page styling and the original orange palette. Both palettes show the artwork and animation in colour. Theme and pause preferences are stored locally when the browser permits it.
